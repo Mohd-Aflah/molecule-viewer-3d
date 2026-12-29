@@ -4,7 +4,7 @@ Type a compound's name and get its 3D structure in the browser. Turn it, change 
 
 ![3D Molecule Viewer screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/molecule-viewer-3d/
+**Live demo:** https://molecules.aflah.xyz/
 
 ## Features
 
