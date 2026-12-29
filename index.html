@@ -1,8 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Molecule Viewer by Mohammed Aflah</title><meta name="description" content="Type a compound name to see, turn and measure its 3D structure."><meta name="author" content="Mohammed Aflah">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='13' r='9' fill='%23e23d33'/><circle cx='6' cy='23' r='6' fill='%23888'/><circle cx='26' cy='23' r='6' fill='%23888'/></svg>"><link rel="stylesheet" href="src/style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
-<canvas id="view" aria-label="3D molecule. Drag to turn, scroll to zoom, click atoms to measure."></canvas>
-<main><form id="find"><label for="q">Compound name</label><div><input id="q" placeholder="Try ibuprofen" autocomplete="off" required maxlength="120"><button>Show</button></div><p id="msg" role="status"></p></form>
-<h1 id="name"></h1><p id="formula"></p><p id="mass"></p><ul id="legend"></ul></main>
-<div id="measure" role="status"></div>
-<footer><div id="samples" role="group" aria-label="Built-in molecules"></div><div class="tools"><label>Style<select id="style"><option value="ball">Ball and stick</option><option value="space">Space filling</option><option value="stick">Sticks</option></select></label><label class="chk"><input type="checkbox" id="h" checked>Hydrogens</label><label class="chk"><input type="checkbox" id="spin">Spin</label><label class="file">Open file<input type="file" id="file" accept=".sdf,.mol"></label><button id="save" type="button">Save image</button></div></footer>
-<a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a><script type="module" src="src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>3D Molecule Viewer by Mohammed Aflah</title>
+    <meta name="description" content="Type a compound name to see, turn and measure its 3D structure." />
+    <meta name="author" content="Mohammed Aflah" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='13' r='9' fill='%23e23d33'/><circle cx='6' cy='23' r='6' fill='%23888'/><circle cx='26' cy='23' r='6' fill='%23888'/></svg>"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D molecule. Drag to turn, scroll to zoom, click atoms to measure."></canvas>
+    <main>
+      <form id="find">
+        <label for="q">Compound name</label>
+        <div>
+          <input id="q" placeholder="Try ibuprofen" autocomplete="off" required maxlength="120" /><button>Show</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </form>
+      <h1 id="name"></h1>
+      <p id="formula"></p>
+      <p id="mass"></p>
+      <ul id="legend"></ul>
+    </main>
+    <div id="measure" role="status"></div>
+    <footer>
+      <div id="samples" role="group" aria-label="Built-in molecules"></div>
+      <div class="tools">
+        <label
+          >Style<select id="style">
+            <option value="ball">Ball and stick</option>
+            <option value="space">Space filling</option>
+            <option value="stick">Sticks</option>
+          </select></label
+        ><label class="chk"><input type="checkbox" id="h" checked />Hydrogens</label
+        ><label class="chk"><input type="checkbox" id="spin" />Spin</label
+        ><label class="file">Open file<input type="file" id="file" accept=".sdf,.mol" /></label
+        ><button id="save" type="button">Save image</button>
+      </div>
+    </footer>
+    <a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
