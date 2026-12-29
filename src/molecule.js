@@ -45,7 +45,7 @@ export function parseSDF(text) {
 export function formula(atoms) {
   const n = {};
   for (const a of atoms) n[a.el] = (n[a.el] ?? 0) + 1;
-  const keys = Object.keys(n).sort();
+  const keys = Object.keys(n).sort((a, b) => a.localeCompare(b));
   if (n.C) keys.sort((a, b) => 'CH'.includes(b) - 'CH'.includes(a) || a.localeCompare(b));
   return keys.map((k) => [k, n[k]]);
 }
