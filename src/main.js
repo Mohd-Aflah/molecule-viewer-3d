@@ -262,4 +262,4 @@ renderer.setAnimationLoop((t) => {
   controls.update();
   renderer.render(scene, camera);
 });
-sample('Caffeine');
+await sample('Caffeine');
