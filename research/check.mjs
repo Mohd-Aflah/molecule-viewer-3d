@@ -59,7 +59,7 @@ for (const text of files) {
 }
 function hill(list) {
   const n = Object.fromEntries(list),
-    names = Object.keys(n).sort(),
+    names = Object.keys(n).sort((a, b) => (a < b ? -1 : 1)),
     order = n.C ? ['C', ...(n.H ? ['H'] : []), ...names.filter((x) => x !== 'C' && x !== 'H')] : names;
   return order.map((x) => x + (n[x] > 1 ? n[x] : '')).join('');
 }

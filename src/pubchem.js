@@ -3,8 +3,11 @@ const HOME = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/';
 /** A number, or a number after "CID", is PubChem's own number for a compound. */
 export const number = (q) => /^(?:cid\s*)?(\d{1,10})$/i.exec(q)?.[1] ?? null;
 export const address = (q, kind) => {
-  const cid = number(q);
-  return `${HOME}${cid ? 'cid/' + cid : 'name/' + encodeURIComponent(q)}/SDF?record_type=${kind}`;
+  // What was typed is sent as a parameter, so it can never change the path of the address.
+  const cid = number(q),
+    url = new URL(cid ? 'cid/SDF' : 'name/SDF', HOME);
+  url.search = new URLSearchParams({ [cid ? 'cid' : 'name']: cid ?? q, record_type: kind });
+  return url.href;
 };
 /** Asks for the 3D structure, then for the flat one. Returns the text of the file, or throws with a message for the page. */
 export async function find(q, get = fetch) {

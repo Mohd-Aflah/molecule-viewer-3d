@@ -59,7 +59,7 @@
             </label>
             <button class="main">Search PubChem</button>
             <button id="open" type="button">Open a file</button>
-            <input type="file" id="file" accept=".sdf,.mol" hidden />
+            <input type="file" id="file" accept=".sdf,.mol" aria-label="Molecule file" hidden />
           </form>
           <p id="msg" class="note" role="status" hidden></p>
           <div class="row" id="samples" role="group" aria-label="Built-in molecules"></div>
@@ -217,7 +217,7 @@
               </div>
             </div>
             <div class="scroll tall" tabindex="0" role="region" aria-label="Table of atoms or bonds">
-              <table id="rows"></table>
+              <table id="rows"><thead><tr><th scope="col">Loading</th></tr></thead></table>
             </div>
             <p class="quiet small">
               Positions and lengths are in ångström (Å), a ten millionth of a millimetre. Press a heading to sort.
@@ -258,7 +258,7 @@
         <p id="trouble" class="note bad" role="alert" hidden></p>
         <section class="panel">
           <h2>Properties side by side</h2>
-          <div class="scroll"><table id="versus"></table></div>
+          <div class="scroll"><table id="versus"><thead><tr><th scope="col">Loading</th></tr></thead></table></div>
         </section>
       </section>
     </main>

@@ -103,8 +103,8 @@ test('share links open what they were made for, and own files have none', () => 
 test('the PubChem search: names, numbers, flat structures and errors', async () => {
   assert.equal(number('CID 2519'), '2519');
   assert.equal(number('2-propanol'), null);
-  assert.match(address('2519', '3d'), /\/compound\/cid\/2519\/SDF\?record_type=3d$/);
-  assert.match(address('a/b?c', '2d'), /\/name\/a%2Fb%3Fc\/SDF\?record_type=2d$/);
+  assert.match(address('2519', '3d'), /\/compound\/cid\/SDF\?cid=2519&record_type=3d$/);
+  assert.match(address('a/b?c', '2d'), /\/compound\/name\/SDF\?name=a%2Fb%3Fc&record_type=2d$/);
   const answer = (...status) => {
     const asked = [];
     const get = async (u) => {

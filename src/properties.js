@@ -119,10 +119,9 @@ function axes(points) {
     ];
   for (let round = 0; round < 60; round++) {
     const [p, q] = [
-      [0, 1],
       [0, 2],
       [1, 2],
-    ].reduce((x, y) => (Math.abs(m[y[0]][y[1]]) > Math.abs(m[x[0]][x[1]]) ? y : x));
+    ].reduce((x, y) => (Math.abs(m[y[0]][y[1]]) > Math.abs(m[x[0]][x[1]]) ? y : x), [0, 1]);
     if (Math.abs(m[p][q]) < 1e-12) break;
     const t = Math.atan2(2 * m[p][q], m[q][q] - m[p][p]) / 2,
       c = Math.cos(t),

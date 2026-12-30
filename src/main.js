@@ -328,7 +328,7 @@ $('samples').append(
 $('find').onsubmit = (e) => {
   e.preventDefault();
   const q = $('q').value.trim();
-  if (q) search(q);
+  if (q) void search(q);
 };
 $('open').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
@@ -345,7 +345,7 @@ addEventListener('drop', (e) => {
   if (!e.dataTransfer?.files.length) return;
   e.preventDefault();
   $('stage').classList.remove('over');
-  openFile(e.dataTransfer.files[0]);
+  void openFile(e.dataTransfer.files[0]);
   location.hash = 'structure';
 });
 $('style').onchange = $('colour').onchange = $('labels').onchange = draw;
@@ -707,7 +707,7 @@ sides.forEach((s) => (s.onchange = compare));
 $('both').onclick = level;
 $('swap').onclick = () => {
   [sides[0].value, sides[1].value] = [sides[1].value, sides[0].value];
-  compare();
+  void compare();
 };
 $('turning').onclick = () => {
   const on = $('turning').getAttribute('aria-pressed') !== 'true';
@@ -737,14 +737,17 @@ function lists() {
   const other = now.key === 'sample:aspirin' ? 'sample:caffeine' : 'sample:aspirin';
   fill(sides[0], now.key);
   fill(sides[1], sides[1].dataset.set === 'yes' && sides[1].value !== now.key ? sides[1].value : other);
-  if (location.hash === '#compare') compare();
+  if (location.hash === '#compare') void compare();
 }
 sides[1].addEventListener('change', () => (sides[1].dataset.set = 'yes'));
-addEventListener('hashchange', () => location.hash === '#compare' && now && compare());
+addEventListener('hashchange', () => {
+  if (location.hash === '#compare' && now) void compare();
+});
 for (const s of document.querySelectorAll('[data-choose]'))
   s.onchange = () => {
     const entry = opened.get(s.value);
-    entry ? show(entry) : openSample(sample(s.value.split(':')[1]));
+    if (entry) show(entry);
+    else void openSample(sample(s.value.split(':')[1]));
   };
 addEventListener('themechange', () => now && legend());
 
