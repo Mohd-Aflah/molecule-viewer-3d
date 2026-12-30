@@ -2,51 +2,265 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>3D Molecule Viewer by Mohammed Aflah</title>
-    <meta name="description" content="Type a compound name to see, turn and measure its 3D structure." />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='13' r='9' fill='%23e23d33'/><circle cx='6' cy='23' r='6' fill='%23888'/><circle cx='26' cy='23' r='6' fill='%23888'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>3D Molecule Viewer</title>
+<meta name="description" content="See, measure and compare molecules in 3D in your browser. Search PubChem, open your own SDF files, and read what can be counted from a structure.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://molecules.aflah.xyz/">
+<meta property="og:title" content="3D Molecule Viewer"><meta property="og:description" content="See, measure and compare molecules in 3D in your browser. Search PubChem, open your own SDF files, and read what can be counted from a structure."><meta property="og:image" content="https://molecules.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:175}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="structure properties atoms compare"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
   </head>
-  <body>
-    <canvas id="view" aria-label="3D molecule. Drag to turn, scroll to zoom, click atoms to measure."></canvas>
-    <main>
-      <form id="find">
-        <label for="q">Compound name</label>
-        <div>
-          <input id="q" placeholder="Try ibuprofen" autocomplete="off" required maxlength="120" /><button>Show</button>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> 3D Molecule Viewer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> 3D Molecule Viewer</a>
+  <nav aria-label="Main">
+    <div><p>Molecule</p><a href="./#structure" data-for="structure"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg> Structure</a><a href="./#properties" data-for="properties"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg> Properties</a><a href="./#atoms" data-for="atoms"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg> Atoms and bonds</a></div>
+    <div><p>Two molecules</p><a href="./#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/molecule-viewer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>A search is sent to PubChem. Everything else runs in your browser.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="structure" class="stack">
+        <header class="head">
+          <h1>Structure</h1>
+          <p>Find a compound, turn it in 3D and measure distances and angles between its atoms.</p>
+        </header>
+        <div class="panel stack tight">
+          <form id="find" class="line">
+            <label>
+              Compound name or PubChem number
+              <input
+                id="q"
+                type="search"
+                placeholder="For example ibuprofen or 2519"
+                autocomplete="off"
+                required
+                maxlength="120"
+              />
+            </label>
+            <button class="main">Search PubChem</button>
+            <button id="open" type="button">Open a file</button>
+            <input type="file" id="file" accept=".sdf,.mol" hidden />
+          </form>
+          <p id="msg" class="note" role="status" hidden></p>
+          <div class="row" id="samples" role="group" aria-label="Built-in molecules"></div>
+          <div class="row" id="recent" role="group" aria-label="Recent searches" hidden></div>
+          <p class="quiet small">
+            Searches are sent to PubChem. Your own SDF or MOL files stay in this browser, and you can also drop them on
+            this page.
+          </p>
         </div>
-        <p id="msg" role="status"></p>
-      </form>
-      <h1 id="name"></h1>
-      <p id="formula"></p>
-      <p id="mass"></p>
-      <ul id="legend"></ul>
+        <div class="bench">
+          <div class="stack tight">
+            <div class="panel stage large" id="stage">
+              <canvas
+                tabindex="0"
+                aria-label="3D molecule. Drag or use the arrow keys to turn it, scroll or press plus and minus to zoom, press atoms to measure."
+              ></canvas>
+              <a class="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
+            </div>
+            <div class="row" role="group" aria-label="3D view">
+              <button type="button" id="near">Zoom in</button>
+              <button type="button" id="far">Zoom out</button>
+              <button type="button" id="reset">Reset view</button>
+              <button type="button" id="spin" aria-pressed="false">Spin</button>
+              <button type="button" id="save">Save picture</button>
+              <button type="button" id="share">Copy link</button>
+            </div>
+            <p id="done" class="quiet small" role="status"></p>
+          </div>
+          <div class="stack">
+            <section class="panel stack tight">
+              <div>
+                <h2 id="name">Loading</h2>
+                <p id="summary"></p>
+              </div>
+              <p id="flat" class="note warn" hidden>
+                PubChem has no 3D shape for this compound, or your file holds a flat drawing. Lengths and angles in a
+                flat drawing are not real ones.
+              </p>
+              <div class="settings">
+                <label
+                  >Style<select id="style">
+                    <option value="ball">Ball and stick</option>
+                    <option value="space">Space filling</option>
+                    <option value="stick">Sticks</option>
+                    <option value="wire">Wire</option>
+                  </select></label
+                >
+                <label
+                  >Colour by<select id="colour">
+                    <option value="element">Element</option>
+                    <option value="charge">Partial charge</option>
+                  </select></label
+                >
+                <label
+                  >Labels<select id="labels">
+                    <option value="none">None</option>
+                    <option value="element">Element</option>
+                    <option value="number">Element and number</option>
+                    <option value="charge">Partial charge</option>
+                  </select></label
+                >
+                <label class="tick"><input type="checkbox" id="h" checked />Show hydrogens</label>
+              </div>
+              <div id="legend"></div>
+            </section>
+            <section class="panel stack tight">
+              <div>
+                <h2>Measure</h2>
+                <p id="measure" role="status"></p>
+              </div>
+              <form id="by" class="line">
+                <label
+                  >Atoms by number<input id="numbers" autocomplete="off" placeholder="1 5 6" maxlength="60" /></label
+                ><button>Measure</button>
+              </form>
+              <p id="wrong" class="note bad" role="alert" hidden></p>
+              <div class="row">
+                <button type="button" id="keep" disabled>Keep this value</button>
+                <button type="button" id="clear" disabled>Clear choice</button>
+              </div>
+              <div id="kept"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="properties" class="stack">
+        <header class="head">
+          <h1>Properties</h1>
+          <p>What can be counted from the structure itself, and how each number is counted.</p>
+        </header>
+        <label class="choose">Molecule<select data-choose></select></label>
+        <div id="warnings" class="stack tight"></div>
+        <dl class="facts" id="facts"></dl>
+        <div class="split">
+          <section class="panel">
+            <h2>Counts</h2>
+            <div class="scroll">
+              <table class="counts">
+                <thead>
+                  <tr>
+                    <th scope="col">Property</th>
+                    <th scope="col" class="num">Value</th>
+                  </tr>
+                </thead>
+                <tbody id="counts"></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="stack">
+            <section class="panel">
+              <h2>Share of the mass</h2>
+              <div id="shares"></div>
+            </section>
+            <section class="panel stack tight">
+              <div>
+                <h2>Lipinski's rule of five</h2>
+                <p id="verdict"></p>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Limit</th>
+                    <th scope="col" class="num">This one</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="rule"></tbody>
+              </table>
+              <p class="quiet small">
+                A rule of thumb from 1997: a medicine that breaks more than one of the four limits is often taken up
+                poorly when swallowed. It says nothing about whether a substance works or is safe.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="atoms" class="stack">
+        <header class="head">
+          <h1>Atoms and bonds</h1>
+          <p>Every atom and bond of the molecule. Choose a row to see where it is.</p>
+        </header>
+        <label class="choose">Molecule<select data-choose></select></label>
+        <div class="bench">
+          <section class="panel stack tight">
+            <div class="row spread">
+              <div class="row" role="group" aria-label="Table">
+                <button type="button" data-table="atoms" aria-pressed="true">Atoms</button>
+                <button type="button" data-table="bonds" aria-pressed="false">Bonds</button>
+              </div>
+              <div class="row">
+                <button type="button" id="csv">Save as CSV</button>
+                <button type="button" id="xyz">Save as XYZ</button>
+              </div>
+            </div>
+            <div class="scroll tall" tabindex="0" role="region" aria-label="Table of atoms or bonds">
+              <table id="rows"></table>
+            </div>
+            <p class="quiet small">
+              Positions and lengths are in ångström (Å), a ten millionth of a millimetre. Press a heading to sort.
+            </p>
+          </section>
+          <div class="stack tight beside">
+            <div class="panel stage" id="small">
+              <canvas tabindex="0" aria-label="Small 3D view with the chosen row marked"></canvas>
+            </div>
+            <p id="chosen" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="compare" class="stack">
+        <header class="head">
+          <h1>Compare</h1>
+          <p>
+            Two molecules drawn at the same scale and turned together. Molecules you opened under Structure are in the
+            lists too.
+          </p>
+        </header>
+        <div class="pair">
+          <div class="stack tight">
+            <label>First molecule<select id="first"></select></label>
+            <div class="panel stage"><canvas tabindex="0" aria-label="First molecule in 3D"></canvas></div>
+          </div>
+          <div class="stack tight">
+            <label>Second molecule<select id="second"></select></label>
+            <div class="panel stage"><canvas tabindex="0" aria-label="Second molecule in 3D"></canvas></div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="both">Reset views</button>
+          <button type="button" id="turning" aria-pressed="false">Spin</button>
+          <button type="button" id="swap">Swap sides</button>
+        </div>
+        <p id="trouble" class="note bad" role="alert" hidden></p>
+        <section class="panel">
+          <h2>Properties side by side</h2>
+          <div class="scroll"><table id="versus"></table></div>
+        </section>
+      </section>
     </main>
-    <div id="measure" role="status"></div>
-    <footer>
-      <div id="samples" role="group" aria-label="Built-in molecules"></div>
-      <div class="tools">
-        <label
-          >Style<select id="style">
-            <option value="ball">Ball and stick</option>
-            <option value="space">Space filling</option>
-            <option value="stick">Sticks</option>
-          </select></label
-        ><label class="chk"><input type="checkbox" id="h" checked />Hydrogens</label
-        ><label class="chk"><input type="checkbox" id="spin" />Spin</label
-        ><label class="file">Open file<input type="file" id="file" accept=".sdf,.mol" /></label
-        ><button id="save" type="button">Save image</button>
-      </div>
-    </footer>
-    <a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>

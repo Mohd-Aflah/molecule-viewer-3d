@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://molecules.aflah.xyz/sitemap.xml

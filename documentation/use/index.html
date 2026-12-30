@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" style="--h:175">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using it | 3D Molecule Viewer</title>
+<meta name="description" content="Search, open files, measure, share and work with the keyboard.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://molecules.aflah.xyz/documentation/use/">
+<meta property="og:title" content="Using it | 3D Molecule Viewer"><meta property="og:description" content="Search, open files, measure, share and work with the keyboard."><meta property="og:image" content="https://molecules.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Molecule Viewer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Molecule Viewer</a>
+  <nav aria-label="Main">
+    <div><p>Molecule</p><a href="../../" data-for="structure"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg> Structure</a><a href="../../#properties" data-for="properties"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg> Properties</a><a href="../../#atoms" data-for="atoms"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg> Atoms and bonds</a></div>
+    <div><p>Two molecules</p><a href="../../#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/molecule-viewer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>A search is sent to PubChem. Everything else runs in your browser.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/" aria-current="page">Using it</a><a href="../numbers/">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Using it</h1>
+<p class="lead">Search, open files, measure, share and work with the keyboard.</p>
+<h2 id="opening-a-molecule">Opening a molecule</h2>
+<p>Type a name, such as ibuprofen, or a PubChem number, such as 2519 or CID 2519. The viewer asks PubChem for the 3D structure first and for the flat one if there is no 3D structure.</p>
+<p>To open your own file, press <strong>Open a file</strong> or drop it on the page. Files up to 5 MB are read in the browser and are not sent anywhere.</p>
+<p>A molecule you opened stays in the lists on the other pages until you close or reload the page. The one shown last is still there after a reload.</p>
+
+<h2 id="measuring">Measuring</h2>
+<p>Press atoms in order, or type their numbers. Two atoms give a distance, three an angle and four a torsion. The angle is at the second atom. The torsion is around the bond between the second and third. Press empty space to clear.</p>
+<p>Atoms are named by element and place in the file: C5 is the fifth atom, a carbon. <strong>Keep this value</strong> adds a measurement to a list that stays drawn in the 3D view. The list belongs to the molecule and can be saved as CSV.</p>
+
+<h2 id="links-and-what-is-kept">Links and what is kept</h2>
+<p><strong>Copy link</strong> makes an address such as <code>https://molecules.aflah.xyz/?molecule=caffeine</code> or <code>?compound=ibuprofen</code>. A compound link repeats the search in PubChem when it is opened. There is no link for your own files.</p>
+<p>The browser keeps your last eight searches, the theme and, until you close the tab, the molecule shown last. <strong>Clear the list</strong> removes the searches.</p>
+
+<h2 id="keyboard">Keyboard</h2>
+<p>Select the 3D view, then use the arrow keys to turn and <code>+</code> or <code>-</code> to zoom. Atoms can be measured by number, and rows of the tables are buttons, so nothing needs a mouse.</p>
+
+<p class="next"><a href="../overview/">Back: Overview</a><a href="../numbers/">Next: How the numbers are counted</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>
