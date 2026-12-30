@@ -10,7 +10,8 @@
 <meta property="og:title" content="Overview | 3D Molecule Viewer"><meta property="og:description" content="What the viewer does, and how its parts work together."><meta property="og:image" content="https://molecules.aflah.xyz/kit/preview.png">
 <link rel="icon" href="../../kit/icon.svg">
 <link rel="stylesheet" href="../../kit/kit.css">
-<script src="../../kit/kit.js"></script>
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="light"></script>
 </head>
 <body class="frame">
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,11 +31,13 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../use/">Using it</a><a href="../numbers/">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../use/">Using it</a><a href="../numbers/">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>Overview</h1>
 <p class="lead">What the viewer does, and how its parts work together.</p>
 <p>Find a compound and see its 3D structure in the browser. Measure it, read what can be counted from it, list its atoms and bonds, and compare it with another molecule.</p>
+<p><strong>Live:</strong> <a href="https://molecules.aflah.xyz/">https://molecules.aflah.xyz/</a> · <strong>Documentation:</strong> <a href="https://molecules.aflah.xyz/documentation/">https://molecules.aflah.xyz/documentation/</a> · <strong>Paper:</strong> <a href="../paper/">docs/PAPER.md</a></p>
+<div class="scroll"><table><thead><tr><th>Everything that can be counted, with its definition</th><th>Two molecules at the same scale</th></tr></thead><tbody><tr><td><span class="" style="display:block"><img src="../img/properties.png" alt="Everything that can be counted, with its definition" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/compare.png" alt="Two molecules at the same scale" loading="lazy"></span></td></tr></tbody></table></div>
 
 <h2 id="features">Features</h2>
 <ul>
@@ -51,10 +54,18 @@
 <li>Links that open a molecule, and pictures with the author&#39;s name</li>
 </ul>
 
+<h2 id="what-was-measured">What was measured</h2>
+<p>The counts were compared with PubChem on 1,433 compounds drawn by chance:</p>
+<ul>
+<li>Formula, atoms, charge and separate parts were equal for all of them</li>
+<li>The check found a weak rule for rotatable bonds. After the correction, 96.8% of 726 new compounds agree</li>
+<li>Donors and acceptors often differ, because the definitions differ. The page shows its own</li>
+</ul>
+<p>Tables, method and limits are in the <a href="../paper/">research paper</a>.</p>
+
 <h2 id="how-it-works">How it works</h2>
 <p><span class="wide" style="display:block"><img src="../img/architecture.svg" alt="Architecture of 3D Molecule Viewer" loading="lazy"></span></p>
 <p><code>src/molecule.js</code> reads SDF files and does the geometry. <code>src/properties.js</code> treats the molecule as a network of atoms and bonds and counts rings, rotatable bonds and the rest. Neither uses any library. <code>src/viewer.js</code> draws one molecule with Three.js, and the page uses it four times: large, small beside the tables, and twice for comparing. It draws only when something changes, and never while its page is hidden.</p>
-<p>More detail is in <a href="../use/">docs/DOCUMENTATION.md</a>.</p>
 
 <p class="next"><span></span><a href="../use/">Next: Using it</a></p>
 </article>

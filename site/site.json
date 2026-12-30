@@ -4,24 +4,212 @@
   "url": "https://molecules.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/molecule-viewer-3d",
   "hue": 175,
+  "theme": "light",
   "note": "A search is sent to PubChem. Everything else runs in your browser.",
   "packages": ".",
   "out": ".",
   "index": "index.html",
   "nav": [
-    { "name": "Molecule", "items": [
-      { "label": "Structure", "icon": "cube", "view": "structure" },
-      { "label": "Properties", "icon": "flask", "view": "properties" },
-      { "label": "Atoms and bonds", "icon": "table", "view": "atoms" }
-    ] },
-    { "name": "Two molecules", "items": [{ "label": "Compare", "icon": "compare", "view": "compare" }] }
+    {
+      "name": "Molecule",
+      "items": [
+        {
+          "label": "Structure",
+          "icon": "cube",
+          "view": "structure"
+        },
+        {
+          "label": "Properties",
+          "icon": "flask",
+          "view": "properties"
+        },
+        {
+          "label": "Atoms and bonds",
+          "icon": "table",
+          "view": "atoms"
+        }
+      ]
+    },
+    {
+      "name": "Two molecules",
+      "items": [
+        {
+          "label": "Compare",
+          "icon": "compare",
+          "view": "compare"
+        }
+      ]
+    }
   ],
   "docs": [
-    { "slug": "overview", "title": "Overview", "lead": "What the viewer does, and how its parts work together.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "use", "title": "Using it", "lead": "Search, open files, measure, share and work with the keyboard.", "parts": [["docs/DOCUMENTATION.md", "Opening a molecule"], ["docs/DOCUMENTATION.md", "Measuring"], ["docs/DOCUMENTATION.md", "Links and what is kept"], ["docs/DOCUMENTATION.md", "Keyboard"]] },
-    { "slug": "numbers", "title": "How the numbers are counted", "lead": "The definition behind every property, and what was checked.", "parts": [["docs/DOCUMENTATION.md", "Properties"], ["docs/DOCUMENTATION.md", "Rule of five"], ["docs/DOCUMENTATION.md", "Partial charges"]] },
-    { "slug": "run", "title": "Run and test it", "lead": "Start it on your computer and run its tests.", "parts": [["README.md", "Run it"], ["README.md", "Test it"]] },
-    { "slug": "code", "title": "Code and files", "lead": "Where everything is, and which file formats are read and written.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["docs/DOCUMENTATION.md", "File formats"], ["docs/DOCUMENTATION.md", "Adding a built-in molecule"]] },
-    { "slug": "limits", "title": "Limits", "lead": "What it cannot do, and whose work it uses.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "lead": "What the viewer does, and how its parts work together.",
+      "parts": [
+        [
+          "README.md",
+          null
+        ],
+        [
+          "README.md",
+          "Features"
+        ],
+        [
+          "README.md",
+          "What was measured"
+        ],
+        [
+          "README.md",
+          "How it works"
+        ]
+      ]
+    },
+    {
+      "slug": "use",
+      "title": "Using it",
+      "lead": "Search, open files, measure, share and work with the keyboard.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Opening a molecule"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Measuring"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Links and what is kept"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Keyboard"
+        ]
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "How the numbers are counted",
+      "lead": "The definition behind every property, and what was checked.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Properties"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Rule of five"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Partial charges"
+        ]
+      ]
+    },
+    {
+      "slug": "run",
+      "title": "Run and test it",
+      "lead": "Start it on your computer and run its tests.",
+      "parts": [
+        [
+          "README.md",
+          "Run it"
+        ],
+        [
+          "README.md",
+          "Test it"
+        ]
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Code and files",
+      "lead": "Where everything is, and which file formats are read and written.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Files"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "File formats"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Adding a built-in molecule"
+        ]
+      ]
+    },
+    {
+      "slug": "paper",
+      "title": "Research paper",
+      "lead": "How well the counts agree with PubChem on 1,433 compounds.",
+      "parts": [
+        [
+          "docs/PAPER.md",
+          null
+        ],
+        [
+          "docs/PAPER.md",
+          "Abstract"
+        ],
+        [
+          "docs/PAPER.md",
+          "Introduction"
+        ],
+        [
+          "docs/PAPER.md",
+          "Data"
+        ],
+        [
+          "docs/PAPER.md",
+          "Method"
+        ],
+        [
+          "docs/PAPER.md",
+          "Experiments"
+        ],
+        [
+          "docs/PAPER.md",
+          "Results"
+        ],
+        [
+          "docs/PAPER.md",
+          "Discussion"
+        ],
+        [
+          "docs/PAPER.md",
+          "Limits"
+        ],
+        [
+          "docs/PAPER.md",
+          "Reproducing this work"
+        ],
+        [
+          "docs/PAPER.md",
+          "References"
+        ]
+      ]
+    },
+    {
+      "slug": "limits",
+      "title": "Limits",
+      "lead": "What it cannot do, and whose work it uses.",
+      "parts": [
+        [
+          "README.md",
+          "Limits"
+        ],
+        [
+          "README.md",
+          "Credits"
+        ],
+        [
+          "README.md",
+          "Licence and copyright"
+        ]
+      ]
+    }
   ]
 }

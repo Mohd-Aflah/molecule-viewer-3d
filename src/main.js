@@ -405,7 +405,7 @@ const MEANING = [
   [
     'rotatable',
     'Rotatable bonds',
-    'Single bonds outside rings that can turn freely. Both atoms must hold another atom besides hydrogen. Bonds from nitrogen to C=O are left out, as they hardly turn, and so are those beside a triple bond.',
+    'Single bonds outside rings that can turn freely. Both atoms must hold another atom besides hydrogen. Bonds from nitrogen to C=O are left out, as they hardly turn, and so are bonds beside a triple bond and to groups that look the same after a turn, such as CF₃.',
   ],
   ['donors', 'Hydrogen bond donors', "Hydrogens bonded to nitrogen or oxygen, which is Lipinski's way of counting."],
   [

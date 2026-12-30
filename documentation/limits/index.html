@@ -10,7 +10,8 @@
 <meta property="og:title" content="Limits | 3D Molecule Viewer"><meta property="og:description" content="What it cannot do, and whose work it uses."><meta property="og:image" content="https://molecules.aflah.xyz/kit/preview.png">
 <link rel="icon" href="../../kit/icon.svg">
 <link rel="stylesheet" href="../../kit/kit.css">
-<script src="../../kit/kit.js"></script>
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="light"></script>
 </head>
 <body class="frame">
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,7 +31,7 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../numbers/">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../limits/" aria-current="page">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../numbers/">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../paper/">Research paper</a><a href="../limits/" aria-current="page">Limits</a></aside>
 <article class="prose">
 <h1>Limits</h1>
 <p class="lead">What it cannot do, and whose work it uses.</p>
@@ -41,13 +42,13 @@
 <li>logP, one of Lipinski&#39;s four limits, is not computed here. It is shown only when the file states it, and PubChem&#39;s 3D files do not</li>
 <li>Partial charges are shown only when the file holds them. The built-in files do not</li>
 <li>Only V2000 SDF and MOL files are supported, and only the first structure of a file is read</li>
-<li>27 elements have a mass and a colour here. Others are drawn in pink, without a mass</li>
+<li>27 elements have a mass and a colour here. Others are drawn in pink, without a mass. Heavy forms such as deuterium are given the usual mass</li>
 <li>Compound names you search for are sent to PubChem</li>
 </ul>
 
 <h2 id="credits">Credits</h2>
 <ul>
-<li>Typeface <a href="https://github.com/uswds/public-sans">Public Sans</a>, SIL Open Font Licence, and icons from <a href="https://phosphoricons.com">Phosphor</a>, MIT</li>
+<li>Typefaces: see <code>kit/FONTS.md</code>. Icons: <a href="https://phosphoricons.com">Phosphor</a>, MIT Licence</li>
 <li>Structures: <a href="https://pubchem.ncbi.nlm.nih.gov">PubChem</a>, US National Library of Medicine</li>
 <li>3D rendering: <a href="https://threejs.org">Three.js</a>, MIT Licence (<code>vendor/THREE-LICENSE</code>)</li>
 </ul>
@@ -55,7 +56,7 @@
 <h2 id="licence-and-copyright">Licence and copyright</h2>
 <p>Copyright © 2026 Mohammed Aflah (<a href="https://aflah.xyz">aflah.xyz</a>). Released under the <a href="https://github.com/Mohd-Aflah/molecule-viewer-3d/blob/main/LICENSE">MIT Licence</a>. Third-party parts keep their own licences.</p>
 
-<p class="next"><a href="../code/">Back: Code and files</a></p>
+<p class="next"><a href="../paper/">Back: Research paper</a></p>
 </article>
 </div>
 </main>

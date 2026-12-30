@@ -52,14 +52,21 @@ export function ringBonds(mol) {
 }
 
 const heavy = (mol, i) => mol.atoms[i].el !== 'H';
-/** Single bonds outside rings, between two atoms that each hold another atom besides hydrogen. Amide and triple bond ends are left out. */
+/** Single bonds outside rings, between two atoms that each hold another atom besides hydrogen. Amide and triple bond ends are left out,
+    and so are ends that look the same after a turn: three equal halogens on a carbon, or a nitro group. */
 export function rotatable(mol) {
   const next = neighbours(mol),
     ring = ringBonds(mol),
     others = (i) => next[i].filter((n) => heavy(mol, n.to)).length > 1,
     triple = (i) => next[i].some((n) => n.order === 3),
     carbonyl = (i) => mol.atoms[i].el === 'C' && next[i].some((n) => n.order === 2 && mol.atoms[n.to].el === 'O'),
-    amide = (a, b) => mol.atoms[a].el === 'N' && carbonyl(b);
+    amide = (a, b) => mol.atoms[a].el === 'N' && carbonyl(b),
+    even = (i, from) => {
+      const rest = next[i].filter((n) => n.to !== from).map((n) => mol.atoms[n.to].el);
+      return mol.atoms[i].el === 'C'
+        ? rest.length === 3 && ['F', 'Cl', 'Br', 'I'].includes(rest[0]) && rest.every((x) => x === rest[0])
+        : mol.atoms[i].el === 'N' && rest.length === 2 && rest.every((x) => x === 'O') && next[i].some((n) => n.order === 2);
+    };
   return mol.bonds.filter(
     ({ a, b, order }, i) =>
       order === 1 &&
@@ -71,7 +78,9 @@ export function rotatable(mol) {
       !triple(a) &&
       !triple(b) &&
       !amide(a, b) &&
-      !amide(b, a),
+      !amide(b, a) &&
+      !even(a, b) &&
+      !even(b, a),
   ).length;
 }
 

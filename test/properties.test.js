@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parseSDF, partialCharges } from '../src/molecule.js';
-import { lacksHydrogens, lipinski, logP, pieces, properties, ringBonds, shares, size } from '../src/properties.js';
+import { lacksHydrogens, lipinski, logP, pieces, properties, ringBonds, rotatable, shares, size } from '../src/properties.js';
 import { chargeColour, reach, signed } from '../src/charges.js';
 
 const load = (n) => parseSDF(fs.readFileSync(new URL(`../molecules/${n}.sdf`, import.meta.url), 'utf8'));
@@ -197,4 +197,15 @@ test('charge colours: grey in the middle, red below, blue above', () => {
   assert.equal(reach([-0.86, 0.43]), 0.86);
   assert.equal(reach([0, 0]), 0.01);
   assert.deepEqual([signed(-0.861), signed(0.4), signed(-0.001)], ['−0.86', '+0.40', '0.00']);
+});
+
+test('bonds to CF3 and nitro groups do not count as rotatable', () => {
+  const at = (list) => list.map((el) => ({ el, pos: [0, 0, 0] })),
+    join = (list) => list.map(([a, b, order = 1]) => ({ a, b, order }));
+  // F3C-CH2-CH2-NO2: only the bond in the middle turns something
+  const chain = { atoms: at(['C', 'F', 'F', 'F', 'C', 'C', 'N', 'O', 'O']), bonds: join([[0, 1], [0, 2], [0, 3], [0, 4], [4, 5], [5, 6], [6, 7, 2], [6, 8]]) };
+  assert.equal(rotatable(chain), 1);
+  // One other halogen makes the turn visible
+  chain.atoms[3].el = 'Cl';
+  assert.equal(rotatable(chain), 2);
 });

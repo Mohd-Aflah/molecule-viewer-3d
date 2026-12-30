@@ -1,0 +1,23 @@
+/* The look of this site alone: its layout, typeface, colours and shapes. It is laid over the shared rules. Copyright (c) 2026 Mohammed Aflah. */
+@font-face { font-family: "Manrope"; src: url("manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --page: oklch(0.97 0.01 180); --surface: oklch(1 0.004 180); --sunken: oklch(0.935 0.014 180); --ink: oklch(0.22 0.015 180); --soft: oklch(0.45 0.015 180); --line: oklch(0.87 0.015 180); --strong-line: oklch(0.58 0.01 180); --brand: oklch(0.42 0.085 185); --brand-ink: #fff; --brand-wash: oklch(0.92 0.034 185); --bar-soft: oklch(0.77 0.038 185); --nav: oklch(1 0.004 180); --nav-ink: oklch(0.22 0.015 180); --nav-soft: oklch(0.45 0.015 180); --nav-line: oklch(0.87 0.015 180); --nav-mark: oklch(0.42 0.085 185); --nav-wash: oklch(0.92 0.034 185); --nav-hover: oklch(0.935 0.014 180); --nav-on: oklch(0.22 0.015 180); --nav-mark-ink: #fff;
+  --sans: "Manrope", system-ui, sans-serif; --head: "Manrope", system-ui, sans-serif; --r: 12px; --edge: clamp(1rem, 3vw, 2.75rem); }
+:root[data-theme="dark"] { --page: oklch(0.2 0.024 190); --surface: oklch(0.245 0.024 190); --sunken: oklch(0.3 0.034 190); --ink: oklch(0.955 0.02 190); --soft: oklch(0.79 0.02 190); --line: oklch(0.365 0.036 190); --strong-line: oklch(0.62 0.024 190); --brand: oklch(0.86 0.11 180); --brand-ink: oklch(0.18 0.04 180); --brand-wash: oklch(0.34 0.061 180); --bar-soft: oklch(0.53 0.05 180); --nav: oklch(0.245 0.024 190); --nav-ink: oklch(0.955 0.02 190); --nav-soft: oklch(0.79 0.02 190); --nav-line: oklch(0.365 0.036 190); --nav-mark: oklch(0.86 0.11 180); --nav-wash: oklch(0.34 0.061 180); --nav-hover: oklch(0.3 0.034 190); --nav-on: oklch(0.955 0.02 190); --nav-mark-ink: oklch(0.18 0.04 180); }
+body { font-size: 1rem; }
+h1, h2, h3, .brand { font-family: var(--head); }
+h1 { font-size: 1.56rem; font-weight: 760; letter-spacing: -0.035em; line-height: 1.12; } h2 { font-weight: 700; }
+main { max-width: 92rem; }
+.panel { border-radius: 12px; } main button:not(.plain), .btn { border-radius: var(--r); }
+main input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), main select, main textarea, .note, .prose pre { border-radius: 12px; }
+
+.topbar { background: var(--nav); border-color: var(--nav-line); } .topbar .brand, .side .brand { color: var(--nav-ink); } .topbar .btn { background: none; color: var(--nav-ink); border-color: var(--nav-line); }
+.side { background: var(--nav); } .side nav a { color: var(--nav-ink); border-radius: 12px; } .side nav a:hover { background: var(--nav-hover); } .side nav p, .side footer { color: var(--nav-soft); } .side nav a:is(.active, [aria-current]) { background: var(--nav-wash); } .side nav a:is(.active, [aria-current]) svg { color: var(--nav-mark); }
+.side nav a { border-radius: 0; } .side nav a:is(.active, [aria-current]) { background: none; color: var(--nav-on); box-shadow: inset var(--bar-x, 3px) var(--bar-y, 0) 0 var(--nav-mark); }
+
+
+@media (min-width: 821px) {
+  h1 { font-size: 1.95rem; }
+  .side { background: var(--nav); border-right: 1px solid var(--nav-line); } .side footer button { background: none; color: var(--nav-ink); border-color: var(--nav-line); } .side footer button:hover { background: var(--nav-hover); }
+}
+@media (max-width: 820px) { .side { order: 0; } .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer a { color: inherit; }  }
+@media print { .side nav, .side > .brand, .side footer { display: none !important; } .frame::before { display: none; } }

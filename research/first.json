@@ -1,0 +1,90 @@
+{
+ "drawn": 1000,
+ "with3D": 707,
+ "unread": [],
+ "agree": {
+  "Formula": 707,
+  "Mass, as far as it is shown": 705,
+  "Atoms other than hydrogen": 707,
+  "Total charge": 707,
+  "Separate parts": 707,
+  "Hydrogen bond donors": 615,
+  "Donors, counted as atoms": 706,
+  "Hydrogen bond acceptors": 393,
+  "Rotatable bonds": 684
+ },
+ "donors": {
+  "equal": 615,
+  "higher": 81,
+  "lower": 11,
+  "largest": 4
+ },
+ "acceptors": {
+  "equal": 393,
+  "higher": 239,
+  "lower": 75,
+  "largest": -8
+ },
+ "rotatable": {
+  "equal": 684,
+  "higher": 19,
+  "lower": 4,
+  "largest": 1
+ },
+ "ruleSame": 687,
+ "different": {
+  "Formula": [],
+  "Mass, as far as it is shown": [
+   167370,
+   102138
+  ],
+  "Atoms other than hydrogen": [],
+  "Total charge": [],
+  "Separate parts": [],
+  "Hydrogen bond donors": [
+   30457,
+   155611,
+   132756,
+   98535,
+   153542,
+   34077,
+   190,
+   182612,
+   127978,
+   149817,
+   95042,
+   21778
+  ],
+  "Donors, counted as atoms": [
+   167370
+  ],
+  "Hydrogen bond acceptors": [
+   30457,
+   58694,
+   13318,
+   35899,
+   55219,
+   190681,
+   55699,
+   57332,
+   132756,
+   78982,
+   135294,
+   73021
+  ],
+  "Rotatable bonds": [
+   153542,
+   2625,
+   96997,
+   119636,
+   187178,
+   69084,
+   66396,
+   30767,
+   61744,
+   83273,
+   43774,
+   48469
+  ]
+ }
+}

@@ -17,6 +17,8 @@
 | `kit/`, `site/` | Shared frame and styles, and the script that writes the menu and the documentation pages |
 | `documentation/` | The pages that script wrote |
 | `molecules/` | Built-in structures from PubChem |
+| `research/check.mjs`, `research/first.json`, `research/second.json` | The comparison with PubChem and its results |
+| `docs/PAPER.md` | The research paper |
 | `test/` | Tests |
 | `vendor/` | Three.js |
 
@@ -43,7 +45,7 @@ Each number is counted from the atoms and bonds in the file:
 | Mass | Sum of the standard atomic weights, in g/mol |
 | Share of the mass | Atoms of an element times its atomic weight, divided by the mass |
 | Rings | Bonds minus atoms plus separate parts. For ring systems like those of caffeine this is the usual number of rings |
-| Rotatable bonds | Single bonds outside rings, whose two atoms each hold another atom besides hydrogen. Left out: bonds between nitrogen and the carbon of C=O, and bonds beside a triple bond |
+| Rotatable bonds | Single bonds outside rings, whose two atoms each hold another atom besides hydrogen. Left out: bonds between nitrogen and the carbon of C=O, bonds beside a triple bond, and bonds to groups that look the same after a turn: three equal halogens on a carbon, or a nitro group |
 | Hydrogen bond donors | N–H and O–H bonds, as Lipinski counted them |
 | Hydrogen bond acceptors | Nitrogen and oxygen atoms, as Lipinski counted them |
 | Total charge | Sum of the whole charges in the file |

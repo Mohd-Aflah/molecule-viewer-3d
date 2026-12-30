@@ -10,7 +10,8 @@
 <meta property="og:title" content="How the numbers are counted | 3D Molecule Viewer"><meta property="og:description" content="The definition behind every property, and what was checked."><meta property="og:image" content="https://molecules.aflah.xyz/kit/preview.png">
 <link rel="icon" href="../../kit/icon.svg">
 <link rel="stylesheet" href="../../kit/kit.css">
-<script src="../../kit/kit.js"></script>
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="light"></script>
 </head>
 <body class="frame">
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,13 +31,13 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../numbers/" aria-current="page">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../numbers/" aria-current="page">How the numbers are counted</a><a href="../run/">Run and test it</a><a href="../code/">Code and files</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>How the numbers are counted</h1>
 <p class="lead">The definition behind every property, and what was checked.</p>
 <h2 id="properties">Properties</h2>
 <p>Each number is counted from the atoms and bonds in the file:</p>
-<div class="scroll"><table><thead><tr><th>Property</th><th>How it is counted</th></tr></thead><tbody><tr><td>Mass</td><td>Sum of the standard atomic weights, in g/mol</td></tr><tr><td>Share of the mass</td><td>Atoms of an element times its atomic weight, divided by the mass</td></tr><tr><td>Rings</td><td>Bonds minus atoms plus separate parts. For ring systems like those of caffeine this is the usual number of rings</td></tr><tr><td>Rotatable bonds</td><td>Single bonds outside rings, whose two atoms each hold another atom besides hydrogen. Left out: bonds between nitrogen and the carbon of C=O, and bonds beside a triple bond</td></tr><tr><td>Hydrogen bond donors</td><td>N–H and O–H bonds, as Lipinski counted them</td></tr><tr><td>Hydrogen bond acceptors</td><td>Nitrogen and oxygen atoms, as Lipinski counted them</td></tr><tr><td>Total charge</td><td>Sum of the whole charges in the file</td></tr><tr><td>Longest distance</td><td>Between the centres of the two atoms farthest apart</td></tr><tr><td>Length, width, height</td><td>Extent along the main axes of the cloud of atoms, between atom centres</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Property</th><th>How it is counted</th></tr></thead><tbody><tr><td>Mass</td><td>Sum of the standard atomic weights, in g/mol</td></tr><tr><td>Share of the mass</td><td>Atoms of an element times its atomic weight, divided by the mass</td></tr><tr><td>Rings</td><td>Bonds minus atoms plus separate parts. For ring systems like those of caffeine this is the usual number of rings</td></tr><tr><td>Rotatable bonds</td><td>Single bonds outside rings, whose two atoms each hold another atom besides hydrogen. Left out: bonds between nitrogen and the carbon of C=O, bonds beside a triple bond, and bonds to groups that look the same after a turn: three equal halogens on a carbon, or a nitro group</td></tr><tr><td>Hydrogen bond donors</td><td>N–H and O–H bonds, as Lipinski counted them</td></tr><tr><td>Hydrogen bond acceptors</td><td>Nitrogen and oxygen atoms, as Lipinski counted them</td></tr><tr><td>Total charge</td><td>Sum of the whole charges in the file</td></tr><tr><td>Longest distance</td><td>Between the centres of the two atoms farthest apart</td></tr><tr><td>Length, width, height</td><td>Extent along the main axes of the cloud of atoms, between atom centres</td></tr></tbody></table></div>
 <p>PubChem counts donors and acceptors with other rules, so its numbers can be smaller. Dopamine has 4 donors here, because its NH₂ group has two hydrogens, and 3 when each atom counts once.</p>
 <p>If a carbon atom has fewer than four bonds, the file leaves its hydrogens out. The page then warns that mass and donors are too low.</p>
 <p>The tests compare these counts for all eight built-in molecules with values counted by hand from their formulas.</p>
