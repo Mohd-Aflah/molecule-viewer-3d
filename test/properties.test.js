@@ -209,3 +209,14 @@ test('bonds to CF3 and nitro groups do not count as rotatable', () => {
   chain.atoms[3].el = 'Cl';
   assert.equal(rotatable(chain), 2);
 });
+test('carbon monoxide, drawn with its charges as PubChem draws it, is not taken for a file without hydrogens', () => {
+  const at = (el, charge) => ({ el, charge, pos: [0, 0, 0] }),
+    monoxide = { atoms: [at('C', -1), at('O', 1)], bonds: [{ a: 0, b: 1, order: 3 }] };
+  assert.equal(lacksHydrogens(monoxide), false);
+  // an aromatic bond counts as one and a half: a ring carbon with two of them and no hydrogen is one bond short
+  const ring = { atoms: [0, 1, 2, 3, 4, 5].map(() => at('C', 0)), bonds: [0, 1, 2, 3, 4, 5].map((a) => ({ a, b: (a + 1) % 6, order: 4 })) };
+  assert.equal(lacksHydrogens(ring), true);
+  ring.atoms.push(...ring.atoms.map(() => at('H', 0)));
+  ring.bonds.push(...[0, 1, 2, 3, 4, 5].map((a) => ({ a, b: a + 6, order: 1 })));
+  assert.equal(lacksHydrogens(ring), false);
+});

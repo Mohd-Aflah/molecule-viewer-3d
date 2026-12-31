@@ -27,6 +27,12 @@ test('two, three and four atoms give a distance, an angle and a torsion', () => 
   assert.equal(t.kind, 'Torsion');
   assert.ok(Math.abs(t.value) < 1);
 });
+test('an angle at two atoms in the same place is not measured', () => {
+  const at = (...pos) => ({ el: 'C', pos }),
+    mol = { atoms: [at(0, 0, 0), at(0, 0, 0), at(1, 0, 0)] };
+  assert.equal(measurement(mol, [0, 1, 2]), null);
+  assert.equal(measurement(mol, [0, 2, 1]).text, '0.0°');
+});
 test('atoms typed by number', () => {
   assert.deepEqual(readAtoms(water, '2 1, 3'), [1, 0, 2]);
   assert.deepEqual(readAtoms(water, 'O1 h2'), [0, 1]);
